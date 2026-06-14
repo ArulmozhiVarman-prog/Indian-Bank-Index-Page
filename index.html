@@ -204,18 +204,24 @@
           #2563eb 100%);
 
       color: white;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 100%;
     }
 
     /* Blue Accent */
     .hero::before {
       content: '';
       position: absolute;
-      width: 350px;
-      height: 350px;
+      width: 250px;
+      height: 250px;
       border-radius: 50%;
-      background: rgba(37, 99, 235, 0.06);
-      top: -180px;
-      right: -180px;
+      background: rgba(37, 99, 235, .06);
+
+      top: -125px;
+      right: -125px;
+
       pointer-events: none;
       z-index: 0;
     }
@@ -224,12 +230,14 @@
     .hero::after {
       content: '';
       position: absolute;
-      width: 250px;
-      height: 250px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
-      background: rgba(245, 130, 32, 0.05);
-      bottom: -150px;
-      left: -150px;
+      background: rgba(245, 130, 32, .05);
+
+      bottom: -90px;
+      left: -90px;
+
       pointer-events: none;
       z-index: 0;
     }
@@ -239,6 +247,10 @@
       grid-template-columns: 0.9fr 1.1fr;
       gap: 20px;
       align-items: center;
+
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
     }
 
     .hero-content {
@@ -328,12 +340,6 @@
       transform: translateY(-2px);
     }
 
-    .hero-img {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-
     .hero-img img {
       width: 100%;
       max-width: 480px;
@@ -344,11 +350,14 @@
       display: flex;
       justify-content: center;
       align-items: flex-end;
+
+      width: 100%;
+      overflow: hidden;
     }
 
     .hero-image {
-      width: 115%;
-      max-width: 1000px;
+      width: 100%;
+      max-width: 900px;
       height: auto;
       position: relative;
       top: -30px;
@@ -2425,6 +2434,22 @@
     #whats-new {
       padding-top: 20px !important;
     }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .hero,
+    .hero-inner,
+    .hero-img,
+    .hero-image,
+    section,
+    .section-inner {
+      max-width: 100%;
+    }
   </style>
 </head>
 
@@ -3837,7 +3862,13 @@
           .style.display = 'none';
       }, 500);
     });
+    const w = document.documentElement.clientWidth;
 
+    document.querySelectorAll("*").forEach(el => {
+      if (el.scrollWidth > w) {
+        console.log(el);
+      }
+    });
   </script>
 </body>
 
