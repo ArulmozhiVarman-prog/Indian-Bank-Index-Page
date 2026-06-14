@@ -1,0 +1,3749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IndSMART – Your Bank. Your Way.</title>
+  <link rel="icon" type="image/png" href="images/indsmart-logo.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1a2e5a;
+      --navy-dark: #0f1d3a;
+      --blue: #1e4bb8;
+      --blue-light: #2563eb;
+      --orange: #f97316;
+      --orange-light: #fb923c;
+      --teal: #0891b2;
+      --green: #16a34a;
+      --purple: #7c3aed;
+      --red: #dc2626;
+      --bg: #f0f4ff;
+      --bg-card: #ffffff;
+      --text: #1a2e5a;
+      --text-mid: #3d5280;
+      --text-light: #6b7fa8;
+      --border: #dde5f5;
+      --shadow: 0 4px 24px rgba(30, 75, 184, 0.10);
+      --shadow-lg: 0 8px 40px rgba(30, 75, 184, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f5f7ff;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    } */
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+
+      background:
+        radial-gradient(circle at 0% 0%,
+          rgba(30, 75, 184, .12),
+          transparent 35%),
+
+        radial-gradient(circle at 100% 0%,
+          rgba(249, 115, 22, .08),
+          transparent 30%),
+
+        radial-gradient(circle at 100% 100%,
+          rgba(37, 99, 235, .08),
+          transparent 35%),
+
+        #f7faff;
+
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(30, 75, 184, 0.07);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      text-decoration: none;
+    }
+
+    .logo-ind {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      color: var(--orange);
+    }
+
+    .logo-smart {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      color: #0056A6;
+    }
+
+    .logo-tag {
+      font-size: 0.68rem;
+      color: var(--text-light);
+      letter-spacing: 0.02em;
+      margin-left: 2px;
+      align-self: flex-end;
+      margin-bottom: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      margin-left: auto;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+      background: var(--bg);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 8px;
+    }
+
+    .btn-search {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: var(--text-mid);
+    }
+
+    .btn-login {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-login:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    /* ── HERO ── */
+    /* .hero {
+      background: linear-gradient(135deg,
+          #edf3ff 0%,
+          #dbeafe 50%,
+          #f0f9ff 100%);
+      padding: 40px 20px 20px;
+      overflow: hidden;
+      position: relative;
+    } */
+    .hero {
+      background:
+        linear-gradient(135deg,
+          #0f1d3a 0%,
+          #1e4bb8 60%,
+          #2563eb 100%);
+
+      color: white;
+    }
+
+    /* Blue Accent */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.06);
+      top: -180px;
+      right: -180px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Orange Accent */
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(245, 130, 32, 0.05);
+      bottom: -150px;
+      left: -150px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-content {
+      padding-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--navy-dark);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      color: var(--blue-light);
+      font-style: normal;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+    }
+
+    .hero-sub strong {
+      color: var(--orange);
+    }
+
+    .hero-tagline {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 32px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg,
+          #0f1d3a,
+          #1e4bb8);
+      color: #fff;
+      border: 2px solid var(--navy);
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    .hero-img {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-width: 480px;
+      display: block;
+    }
+
+    .hero-img {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .hero-image {
+      width: 115%;
+      max-width: 1000px;
+      height: auto;
+      position: relative;
+      top: -30px;
+      animation: float 6s ease-in-out infinite;
+      filter: drop-shadow(0 25px 60px rgba(0, 0, 0, .15));
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-15px)
+      }
+    }
+
+    .hero-img .hero-image {
+      max-width: 900px !important;
+    }
+
+    /* ── FEATURE STRIP ── */
+    .feature-strip {
+      background: #fff;
+      box-shadow: var(--shadow-lg);
+      border-radius: 0 0 var(--radius) var(--radius);
+      margin: 0 20px;
+      max-width: 1160px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px 30px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .feature-text strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .feature-text span {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .feature-sep {
+      width: 1px;
+      background: var(--border);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    section::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 85%;
+      height: 1px;
+
+      transform: translateX(-50%);
+
+      background:
+        linear-gradient(90deg,
+          transparent,
+          rgba(30, 75, 184, .15),
+          transparent);
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .service-card,
+    .new-card,
+    .deposit-item-card,
+    .service-item-card,
+    .small-service-card,
+    .sr-item {
+      transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease,
+        background-color .35s ease;
+
+      will-change: transform;
+      transform: translateZ(0);
+    }
+
+    .service-card:hover,
+    .new-card:hover,
+    .deposit-item-card:hover,
+    .service-item-card:hover {
+      transform:
+        translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(30, 75, 184, .15);
+    }
+
+    /* ── EXPLORE GRID ── */
+    .explore-bg {
+      background: transparent;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .service-card {
+      background: linear-gradient(180deg,
+          rgba(255, 255, 255, .95),
+          rgba(255, 255, 255, .88));
+      ;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 16px;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: 0 20px 40px rgba(30, 75, 184, .15);
+      transform:
+        translateY(-10px) scale(1.02);
+    }
+
+    .service-card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 4px;
+      object-fit: contain;
+      height: 100px;
+    }
+
+    .service-card h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--blue-light);
+    }
+
+    .service-card p {
+      font-size: 0.78rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    .service-card .card-arrow {
+      font-size: 0.78rem;
+      color: var(--blue-light);
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    .explore-cta {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* ── SLIDE SECTIONS ── */
+    .slide-full-image {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    /* ── WHAT'S NEW ── */
+    .whats-new-bg {
+      background: transparent;
+    }
+
+    .new-banner {
+      background: linear-gradient(135deg, #e8eeff, #f0f9ff);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .new-banner-emoji {
+      font-size: 2.5rem;
+    }
+
+    .new-banner h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+
+    .new-banner p {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+    }
+
+    .new-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--orange);
+      background: #fff3e0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .capabilities-title {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+      letter-spacing: 0.05em;
+    }
+
+    .capabilities-title span {
+      color: var(--orange);
+    }
+
+    .new-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .new-card {
+      background: linear-gradient(180deg,
+          rgba(255, 255, 255, .95),
+          rgba(255, 255, 255, .88));
+      ;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s;
+    }
+
+    .new-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+    }
+
+    .new-card .new-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.06em;
+    }
+
+    .new-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      margin-top: 16px;
+    }
+
+    .new-card h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--blue-light);
+      margin-bottom: 6px;
+    }
+
+    .new-card p {
+      font-size: 0.78rem;
+      color: var(--text-mid);
+      margin-bottom: 10px;
+    }
+
+    .new-card ul {
+      padding-left: 16px;
+      margin-bottom: 12px;
+    }
+
+    .new-card ul li {
+      font-size: 0.75rem;
+      color: var(--text-mid);
+      margin-bottom: 3px;
+    }
+
+    .new-card .learn-more {
+      font-size: 0.78rem;
+      color: var(--blue-light);
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stats-strip {
+      background: #f0f4ff;
+      border-radius: var(--radius);
+      padding: 24px 32px;
+      display: grid;
+      grid-template-columns: auto 1fr repeat(4, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .stats-shield {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stats-strip .sep {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+
+    .stat-item span {
+      font-size: 0.72rem;
+      color: var(--text-mid);
+      font-weight: 600;
+    }
+
+    .stat-icon {
+      font-size: 1.4rem;
+    }
+
+    /* ── PAYMENTS ── */
+    .payments-bg {
+      background: transparent;
+    }
+
+    .payments-hero-card {
+      background: linear-gradient(135deg, #e8f0ff, #dce8fa);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      border: 1px solid #c5d5f0;
+    }
+
+    .payments-hero-text h2 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .payments-hero-text p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      margin-bottom: 18px;
+    }
+
+    .mini-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mini-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-mid);
+    }
+
+    .payments-hero-img {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .payments-illustration {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      display: block;
+    }
+
+    .deposit-illustration {
+      width: 100%;
+      max-width: 450px;
+      /* Adjust as needed */
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .services-section-title {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 24px;
+    }
+
+    .service-items-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .service-item-card {
+      background:
+        linear-gradient(180deg,
+          rgba(255, 255, 255, .95),
+          rgba(255, 255, 255, .88));
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 10px;
+      text-align: center;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .service-item-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .service-item-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .service-item-card h4 {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .service-item-card p {
+      font-size: 0.68rem;
+      color: var(--text-light);
+      line-height: 1.4;
+    }
+
+    .gov-strip {
+      background: linear-gradient(135deg, #eef2ff, #f0f4ff);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 64px 1fr repeat(5, auto);
+      gap: 16px;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+
+    .gov-strip-title h4 {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .gov-strip-title p {
+      font-size: 0.72rem;
+      color: var(--text-mid);
+    }
+
+    .gov-icon-item {
+      text-align: center;
+    }
+
+    .gov-icon-item span {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 2px;
+    }
+
+    .gov-icon-item small {
+      font-size: 0.65rem;
+      color: var(--text-mid);
+      font-weight: 600;
+    }
+
+    .gov-cta-btn {
+      background: var(--green);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s;
+    }
+
+    .gov-cta-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* ── DEPOSITS ── */
+    .deposits-bg {
+      background: transparent;
+    }
+
+    .deposit-items-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .deposit-item-card {
+      background: linear-gradient(180deg,
+          rgba(255, 255, 255, .95),
+          rgba(255, 255, 255, .88));
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      transition: all 0.2s;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .deposit-item-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow);
+    }
+
+    .deposit-item-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .deposit-item-text h4 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--blue-light);
+      margin-bottom: 4px;
+    }
+
+    .deposit-item-text p {
+      font-size: 0.75rem;
+      color: var(--text-mid);
+    }
+
+    .deposit-item-text .arrow {
+      color: var(--blue-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .why-strip {
+      background: #f0f4ff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 0;
+    }
+
+    .why-strip h4 {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+    }
+
+    .why-items {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .why-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-mid);
+      font-weight: 600;
+    }
+
+    /* ── LOANS ── */
+    .loans-bg {
+      background: transparent;
+    }
+
+    .loan-journey {
+      background:
+        linear-gradient(180deg,
+          rgba(255, 255, 255, .95),
+          rgba(255, 255, 255, .88));
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .journey-steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .journey-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-box {
+      background: #f0f4ff;
+      border-radius: 8px;
+      padding: 8px 14px;
+      text-align: center;
+    }
+
+    .step-box strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .step-box span {
+      font-size: 0.68rem;
+      color: var(--text-mid);
+    }
+
+    .step-arrow {
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    .why-choose {
+      background: linear-gradient(135deg, #e8f0ff, #eef2ff);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .why-choose h4 {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .why-choose-items {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .why-choose-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: var(--text-mid);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* ── CARDS & INVESTMENTS ── */
+    .ci-bg {
+      background: transparent;
+    }
+
+    .ci-section {
+      margin-bottom: 36px;
+    }
+
+    .ci-section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .ci-section-badge {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .ci-hero-card {
+      background: linear-gradient(135deg, #e8f0ff, #dce8fa);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      border: 1px solid #c5d5f0;
+    }
+
+    .cards-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .invest-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .small-service-card {
+      background:
+        linear-gradient(180deg,
+          rgba(255, 255, 255, .95),
+          rgba(255, 255, 255, .88));
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .small-service-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow);
+    }
+
+    .small-service-card .icon {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .small-service-card h5 {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .small-service-card p {
+      font-size: 0.65rem;
+      color: var(--text-light);
+      line-height: 1.4;
+    }
+
+    /* ── SERVICE REQUESTS ── */
+    .sr-bg {
+      background: transparent;
+    }
+
+    .sr-panel {
+      background:
+        linear-gradient(180deg,
+          rgba(255, 255, 255, .95),
+          rgba(255, 255, 255, .88));
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .sr-panel-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .sr-panel-icon {
+      font-size: 2.4rem;
+      background: #f0f4ff;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sr-panel-title h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .sr-panel-title p {
+      font-size: 0.78rem;
+      color: var(--text-mid);
+    }
+
+    .sr-mini-badges {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .sr-mini-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-mid);
+    }
+
+    .sr-items-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .sr-item {
+      text-align: center;
+      padding: 16px 8px;
+      border-radius: 10px;
+      background: #f8faff;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sr-item:hover {
+      background: #fff;
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow);
+    }
+
+    .sr-item .icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .sr-item h5 {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .sr-item p {
+      font-size: 0.65rem;
+      color: var(--text-light);
+    }
+
+    .summary-strip {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .summary-strip-icon {
+      font-size: 3rem;
+    }
+
+    .summary-strip-text p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .summary-strip-text h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .summary-stats {
+      display: flex;
+      gap: 28px;
+      margin-left: auto;
+    }
+
+    .summary-stat strong {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+    }
+
+    .summary-stat span {
+      font-size: 0.72rem;
+      opacity: 0.7;
+    }
+
+    /* ── ACCOUNTS ── */
+    .accounts-bg {
+      background: transparent;
+    }
+
+    .account-types-strip {
+      background: #f0f4ff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .account-types-strip h4 {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+    }
+
+    .account-types-list {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .account-type-chip {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-mid);
+    }
+
+    .did-you-know {
+      background: linear-gradient(135deg, #e8f0ff, #eef2ff);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .did-you-know .bulb {
+      font-size: 1.8rem;
+    }
+
+    .did-you-know h5 {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .did-you-know p {
+      font-size: 0.75rem;
+      color: var(--text-mid);
+    }
+
+    /* ── GOVT PAYMENTS ── */
+    .govt-bg {
+      background: transparent;
+    }
+
+    .govt-categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .govt-cat {
+      background:
+        linear-gradient(180deg,
+          rgba(255, 255, 255, .95),
+          rgba(255, 255, 255, .88));
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .govt-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .govt-cat-icon {
+      font-size: 1.4rem;
+    }
+
+    .govt-cat h4 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--blue-light);
+    }
+
+    .govt-cat ul {
+      padding-left: 16px;
+    }
+
+    .govt-cat ul li {
+      font-size: 0.75rem;
+      color: var(--text-mid);
+      margin-bottom: 5px;
+    }
+
+    .govt-why {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+    }
+
+    .govt-why h4 {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .govt-why-items {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .step-flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .step-flow-item {
+      background: #f0f4ff;
+      border-radius: 8px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-flow-item span {
+      font-size: 1.2rem;
+    }
+
+    .step-flow-item div strong {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .step-flow-item div small {
+      font-size: 0.65rem;
+      color: var(--text-mid);
+    }
+
+    .step-flow-arrow {
+      color: var(--text-light);
+      font-size: 1.1rem;
+    }
+
+    /* ── CTA FOOTER ── */
+    .cta-bar {
+      background: linear-gradient(135deg,
+          #0f1d3a,
+          #1e4bb8);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-bar-text {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-bar-text p {
+      font-size: 0.85rem;
+      opacity: 0.75;
+    }
+
+    .cta-bar-text h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .cta-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cta-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .cta-btn {
+      background: #fff;
+      color: var(--navy);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: var(--bg);
+      transform: translateY(-1px);
+    }
+
+    /* ── SITE FOOTER ── */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.6);
+      padding: 24px 20px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-brand .logo-ind {
+      font-size: 1.4rem;
+    }
+
+    .footer-brand .logo-smart {
+      font-size: 1.4rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .app-badges {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .app-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .app-badge:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .footer-col h5 {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 7px;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+    }
+
+    .footer-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 0.9rem;
+    }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+        margin-left: auto;
+      }
+
+      .nav-inner {
+        flex-wrap: nowrap;
+      }
+
+      .btn-login {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .service-items-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .cards-grid-6,
+      .invest-grid-6 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .govt-categories {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gov-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 40px 16px;
+      }
+
+      .hero {
+        padding: 32px 16px 0;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .hero-img {
+        order: -1;
+      }
+
+      .hero-img img {
+        max-width: 300px;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .feature-strip {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .feature-item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 12px;
+        padding: 12px;
+        background: #fff;
+        border-radius: 12px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .new-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .payments-hero-card {
+        grid-template-columns: 1fr;
+      }
+
+      .service-items-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .deposit-items-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .sr-items-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ci-hero-card {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid-6,
+      .invest-grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .summary-stats {
+        margin-left: 0;
+      }
+
+      .govt-categories {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .cta-bar {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cta-badges {
+        justify-content: center;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr 1fr;
+        padding: 16px;
+      }
+
+      .journey-steps {
+        gap: 6px;
+      }
+
+      .step-flow {
+        gap: 6px;
+      }
+
+      .why-items,
+      .govt-why-items,
+      .why-choose-items {
+        gap: 12px;
+      }
+
+      .new-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .new-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-btns {
+        flex-direction: column;
+      }
+
+      .feature-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .deposit-items-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sr-items-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Navigation active state */
+    .nav-section-indicator {
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+    }
+
+    .tabs-row {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    /* new below*/
+    .hero-highlights {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 24px 0 32px;
+    }
+
+    .hero-highlights span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 8px 16px;
+
+      border-radius: 999px;
+
+      background: rgba(255, 255, 255, .08);
+
+      border: 1px solid rgba(255, 255, 255, .12);
+
+      color: #fff;
+
+      font-size: .82rem;
+      font-weight: 600;
+
+      transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+    }
+
+    .hero-highlights span:hover {
+      transform: translateY(-3px);
+
+      background: rgba(255, 255, 255, .14);
+
+      box-shadow:
+        0 8px 20px rgba(255, 255, 255, .08);
+    }
+
+    @media (max-width:768px) {
+      .hero-highlights {
+        justify-content: center;
+      }
+    }
+
+    .hero-highlights span:nth-child(1) {
+      border-color: rgba(34, 197, 94, .4);
+    }
+
+    .hero-highlights span:nth-child(2) {
+      border-color: rgba(245, 130, 32, .4);
+    }
+
+    .hero-highlights span:nth-child(3) {
+      border-color: rgba(96, 165, 250, .4);
+    }
+
+    .trust-strip {
+      max-width: 1200px;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .trust-strip div {
+      background:
+        linear-gradient(180deg,
+          rgba(255, 255, 255, .95),
+          rgba(255, 255, 255, .88));
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+      transition: all .3s ease;
+    }
+
+    /* Tablet */
+    @media (max-width: 768px) {
+      .trust-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .trust-strip div {
+        padding: 16px 10px;
+        font-size: 0.85rem;
+        min-height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.4;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      .trust-strip {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .trust-strip div {
+        min-height: auto;
+        padding: 14px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .stats-shield {
+        grid-column: 1 / -1;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .sep {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .gov-strip {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 16px;
+        padding: 20px;
+      }
+
+      .gov-icon-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .gov-icon-item span {
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-img img {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .hero-image {
+        top: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .deposit-items-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .hero-inner,
+      .payments-hero-card,
+      .ci-hero-card {
+        grid-template-columns: 1fr !important;
+      }
+
+      .service-grid,
+      .deposit-items-grid,
+      .new-grid,
+      .govt-categories {
+        grid-template-columns: 1fr !important;
+      }
+
+      .service-items-grid,
+      .cards-grid-6,
+      .invest-grid-6,
+      .sr-items-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-btns {
+        justify-content: center;
+      }
+
+      .mini-badges {
+        justify-content: center;
+      }
+    }
+
+    .hero-content {
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    .hero-img {
+      animation: slideInRight 0.8s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-60px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(60px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: rgba(255, 255, 255, .25);
+      transform: skewX(-25deg);
+    }
+
+    .btn-primary:hover::before {
+      left: 150%;
+      transition: 0.8s;
+    }
+
+    .trust-strip div:nth-child(1) {
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    .trust-strip div:nth-child(2) {
+      animation: floatCard 4s ease-in-out infinite .5s;
+    }
+
+    .trust-strip div:nth-child(3) {
+      animation: floatCard 4s ease-in-out infinite 1s;
+    }
+
+    .trust-strip div:nth-child(4) {
+      animation: floatCard 4s ease-in-out infinite 1.5s;
+    }
+
+    @keyframes floatCard {
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition:
+        opacity .8s ease,
+        transform .8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    header {
+      transition: all .3s ease;
+    }
+
+    header.scrolled {
+      padding: 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+      backdrop-filter: blur(24px);
+    }
+
+    #page-skeleton {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #fff;
+      padding: 20px;
+    }
+
+    .skeleton-header,
+    .skeleton-left,
+    .skeleton-right,
+    .skeleton-card {
+
+      background:
+        linear-gradient(90deg,
+          #f1f5f9 25%,
+          #e2e8f0 50%,
+          #f1f5f9 75%);
+
+      background-size: 400% 100%;
+
+      animation: shimmer 1.5s infinite;
+    }
+
+    .skeleton-header {
+      height: 70px;
+      border-radius: 12px;
+    }
+
+    .skeleton-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .skeleton-left {
+      height: 300px;
+      border-radius: 24px;
+    }
+
+    .skeleton-right {
+      height: 300px;
+      border-radius: 24px;
+    }
+
+    .skeleton-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .skeleton-card {
+      height: 150px;
+      border-radius: 20px;
+    }
+
+    @keyframes shimmer {
+
+      0% {
+        background-position: 100% 0;
+      }
+
+      100% {
+        background-position: -100% 0;
+      }
+    }
+
+    .hero h1,
+    .hero-sub,
+    .hero-tagline {
+      color: white;
+    }
+
+    .explore-bg {
+      padding-bottom: 10px !important;
+    }
+
+    #whats-new {
+      padding-top: 20px !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="page-skeleton">
+
+    <div class="skeleton-header"></div>
+
+    <div class="skeleton-hero">
+      <div class="skeleton-left"></div>
+      <div class="skeleton-right"></div>
+    </div>
+
+    <div class="skeleton-cards">
+
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+
+    </div>
+
+  </div>
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-ind">Ind</span><span class="logo-smart">SMART</span>
+      </a>
+      <span class="logo-tag">Your Bank. Your Way.</span>
+    </div>
+  </nav>
+
+  <!-- TAB NAVIGATION -->
+  <div class="nav-section-indicator">
+    <div class="tabs-row">
+      <button class="tab-btn active"
+        onclick="document.getElementById('home').scrollIntoView({behavior: 'smooth'})">Home</button>
+      <button class="tab-btn" onclick="document.getElementById('whats-new').scrollIntoView({behavior: 'smooth'})">What's
+        New</button>
+      <button class="tab-btn"
+        onclick="document.getElementById('payments').scrollIntoView({behavior: 'smooth'})">Payments</button>
+      <button class="tab-btn"
+        onclick="document.getElementById('deposits').scrollIntoView({behavior: 'smooth'})">Deposits</button>
+      <button class="tab-btn"
+        onclick="document.getElementById('loans').scrollIntoView({behavior: 'smooth'})">Loans</button>
+      <button class="tab-btn" onclick="document.getElementById('cards').scrollIntoView({behavior: 'smooth'})">Cards
+        &amp; Investments</button>
+      <button class="tab-btn"
+        onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">Services</button>
+      <button class="tab-btn"
+        onclick="document.getElementById('accounts').scrollIntoView({behavior: 'smooth'})">Accounts</button>
+      <button class="tab-btn" onclick="document.getElementById('govt').scrollIntoView({behavior: 'smooth'})">Govt &amp;
+        Tax</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SLIDE 1 – HOMEPAGE HERO -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1>Omnichannel Platform for Complete Digital Banking.</h1>
+        <p class="hero-sub">Bank, pay, invest and do much more<br>with <span class="logo-ind"
+            style="font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:900;color:var(--orange);">Ind</span><span
+            class="logo-smart">SMART</span>
+        <p class="hero-tagline">Secure. Simple. Always with you.</p>
+        <div class="hero-highlights">
+          <span>✓ 10M+ Customers</span>
+          <span>✓ 300+ Features</span>
+          <span>✓ 24×7 Banking</span>
+        </div>
+        <div class="hero-btns">
+          <a href="https://online.indianbank.bank.in/RetailBanking/" target="_blank" rel="noopener noreferrer"
+            class="btn-primary">🔒 Login to IndSMART Internet Banking</a>
+          <a href="https://play.google.com/store/apps/details?id=com.iexceed.ib.digitalbankingprod&pcampaignid=web_share"
+            target="_blank" rel="noopener noreferrer" class="btn-outline">⬇ Download App</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="images/image1.3.png" alt="IndSMART mobile app and banking platform" class="hero-image">
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div>🏦 Trusted by Millions</div>
+    <div>🛡 RBI Compliant</div>
+    <div>⚡ 24×7 Availability</div>
+    <div>🔒 Bank Grade Security</div>
+  </div>
+  <!-- FEATURE STRIP -->
+  <div style="padding: 0 20px; position: relative; z-index:2; margin-top: -1px;">
+    <div class="feature-strip">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" fill="#e8eeff" />
+            <path d="M10 16l4 4 8-8" stroke="#1e4bb8" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="feature-text"><strong>300+ Banking Features</strong><span>All your banking needs in one place</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="6" width="14" height="20" rx="3" fill="#e8eeff" />
+            <rect x="14" y="10" width="14" height="16" rx="3" fill="#c5d5f0" />
+            <path d="M8 14h6M8 18h4" stroke="#1e4bb8" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="feature-text"><strong>Mobile &amp; Web Banking</strong><span>Seamless experience across
+            devices</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 4l10 5v9c0 5.5-4.5 9.8-10 11-5.5-1.2-10-5.5-10-11V9l10-5z" fill="#e8eeff" />
+            <path d="M12 16l3 3 5-5" stroke="#1e4bb8" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="feature-text"><strong>Bank-Grade Security</strong><span>Advanced security for complete peace of
+            mind</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="13" fill="#e8eeff" />
+            <path d="M16 9v7l4 4" stroke="#1e4bb8" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="feature-text"><strong>24×7 Availability</strong><span>Bank anytime, anywhere</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPLORE INDSMART -->
+  <section id="explore" class="explore-bg">
+    <div class="section-inner">
+      <h2 class="section-title">Everything You Need, All in One Place</h2>
+      <p class="section-sub">Explore our wide range of banking services</p>
+      <div class="service-grid">
+        <div class="service-card" onclick="document.getElementById('accounts').scrollIntoView({behavior: 'smooth'})">
+          <h3>🏦 Accounts</h3>
+          <p>Manage your accounts with ease and efficiency.</p>
+        </div>
+        <div class="service-card" onclick="document.getElementById('payments').scrollIntoView({behavior: 'smooth'})">
+          <h3>↔ Payments &amp; Transfers</h3>
+          <p>Pay, transfer and receive money instantly.</p>
+        </div>
+        <div class="service-card" onclick="document.getElementById('deposits').scrollIntoView({behavior: 'smooth'})">
+          <h3>🔐 Deposits</h3>
+          <p>Open &amp; manage deposits and grow your savings.</p>
+        </div>
+        <div class="service-card" onclick="document.getElementById('loans').scrollIntoView({behavior: 'smooth'})">
+          <h3>🏠 Loans</h3>
+          <p>Apply, track and manage your loans effortlessly.</p>
+        </div>
+        <div class="service-card" onclick="document.getElementById('cards').scrollIntoView({behavior: 'smooth'})">
+          <h3>💳 Cards</h3>
+          <p>Manage and control your cards securely.</p>
+        </div>
+        <div class="service-card"
+          onclick="document.getElementById('investments-scroll').scrollIntoView({behavior: 'smooth'})">
+          <h3>📈 Investments</h3>
+          <p>Invest in mutual funds and grow your wealth.</p>
+        </div>
+        <div class="service-card" onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">
+          <h3>🎧 Service Requests</h3>
+          <p>Raise requests and track status in real time.</p>
+        </div>
+        <div class="service-card" onclick="document.getElementById('security').scrollIntoView({behavior: 'smooth'})">
+          <h3>🛡 Security &amp; Settings</h3>
+          <p>Secure your account and manage preferences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SLIDE 3 – WHAT'S NEW -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="whats-new" class="whats-new-bg">
+    <div class="section-inner">
+      <h2 class="section-title">Experience the Latest Features</h2>
+      <p class="section-sub">Designed for a smarter banking journey</p>
+
+      <div class="new-banner">
+        <div class="new-banner-emoji">🎉</div>
+        <div>
+          <h3>New. Improved. Built for You.</h3>
+          <p>We continuously innovate to bring you a seamless, secure and future-ready digital banking experience.</p>
+        </div>
+      </div>
+
+      <p class="capabilities-title">— 6 NEW CAPABILITIES <span>NOW LIVE</span> —</p>
+
+      <div class="new-grid">
+        <div class="new-card">
+          <span class="new-badge">NEW</span>
+          <div
+            style="height:90px;background:linear-gradient(135deg,#e8f5e9,#f0fdf4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:14px;margin-top:16px;">
+            💳</div>
+          <h3>💳 Virtual Debit Card</h3>
+          <p>Instant issue. Shop online securely with ease.</p>
+          <ul>
+            <li>Instant digital card</li>
+            <li>Online payments</li>
+            <li>Card controls</li>
+          </ul>
+        </div>
+        <div class="new-card">
+          <span class="new-badge">NEW</span>
+          <div
+            style="height:90px;background:linear-gradient(135deg,#e8f5e9,#f0fdf4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:14px;margin-top:16px;">
+            🏎</div>
+          <h3>📡 FASTag Services</h3>
+          <p>Apply, recharge and manage your FASTag seamlessly.</p>
+          <ul>
+            <li>Check balance</li>
+            <li>Recharge instantly</li>
+            <li>View transaction history</li>
+          </ul>
+        </div>
+        <div class="new-card">
+          <span class="new-badge">NEW</span>
+          <div
+            style="height:90px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:14px;margin-top:16px;">
+            🏧</div>
+          <h3>💵 Cardless Cash Withdrawal</h3>
+          <p>Withdraw cash securely without your debit card.</p>
+          <ul>
+            <li>Secure OTP based</li>
+            <li>QR / UPI based</li>
+            <li>24×7 available</li>
+          </ul>
+        </div>
+        <div class="new-card">
+          <span class="new-badge">NEW</span>
+          <div
+            style="height:90px;background:linear-gradient(135deg,#fefce8,#fef9c3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:14px;margin-top:16px;">
+            📊</div>
+          <h3>📈 Mutual Funds Investments</h3>
+          <p>Invest digitally in top funds and grow your wealth.</p>
+          <ul>
+            <li>Top AMCs</li>
+            <li>SIP in minutes</li>
+            <li>Track performance</li>
+          </ul>
+        </div>
+        <div class="new-card">
+          <span class="new-badge">NEW</span>
+          <div
+            style="height:90px;background:linear-gradient(135deg,#fff7ed,#ffedd5);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:14px;margin-top:16px;">
+            782</div>
+          <h3>⭐ Credit Score</h3>
+          <p>Check &amp; monitor your credit score for free.</p>
+          <ul>
+            <li>Real-time score</li>
+            <li>Score insights</li>
+            <li>Improve score tips</li>
+          </ul>
+        </div>
+        <div class="new-card">
+          <span class="new-badge">NEW</span>
+          <div
+            style="height:90px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:14px;margin-top:16px;">
+            ✈</div>
+          <h3>🌍 Travel Booking</h3>
+          <p>Book flights, buses, hotels and more in one place.</p>
+          <ul>
+            <li>Best offers</li>
+            <li>Secure payments</li>
+            <li>Instant confirmation</li>
+          </ul>
+          <a href="#" class="learn-more">Learn More →</a>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stats-shield">
+          <span style="font-size:2.4rem;">🛡</span>
+          <div>
+            <strong style="display:block;font-size:0.9rem;color:var(--navy);">Always Secure. Always With You.</strong>
+            <span style="font-size:0.75rem;color:var(--text-mid);">Bank with confidence using industry-leading security
+              and privacy standards.</span>
+          </div>
+        </div>
+        <div class="sep"></div>
+        <div class="stat-item"><strong>10M+</strong><span>Happy Customers</span></div>
+        <div class="stat-item"><strong>300+</strong><span>Banking Features</span></div>
+        <div class="stat-item"><strong>24×7</strong><span>Banking Access</span></div>
+        <div class="stat-item"><strong>100%</strong><span>Secure &amp; Reliable</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SLIDE 4 – PAYMENTS & TRANSFERS -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="payments" class="payments-bg">
+    <div class="section-inner">
+      <h2 class="section-title">Transfer Money Securely. Pay Bills. Make Life Simple.</h2>
+
+      <div class="payments-hero-card">
+        <div class="payments-hero-text">
+          <h2>Payments &amp; Transfers</h2>
+          <p>Send, receive and manage money anytime, anywhere.</p>
+          <div class="mini-badges">
+            <span class="mini-badge">🛡 Secure — Bank-grade security</span>
+            <span class="mini-badge">⚡ Instant — Fast &amp; seamless transactions</span>
+            <span class="mini-badge">⏰ 24×7 — Available anytime</span>
+          </div>
+        </div>
+        <div class="payments-hero-img">
+          <img src="images/image4.1.png" alt="Payments and Transfers" class="deposit-illustration">
+        </div>
+      </div>
+
+      <p class="services-section-title">TRANSFER &amp; PAY YOUR WAY</p>
+
+      <div class="service-items-grid">
+        <div class="service-item-card">
+          <span class="service-item-icon">🔄</span>
+          <h4>UPI Payments</h4>
+          <p>Pay anyone instantly using UPI ID / QR</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">→</span>
+          <h4>IMPS</h4>
+          <p>Instant money transfer 24×7, 365 days</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">🏦</span>
+          <h4>NEFT</h4>
+          <p>Secure fund transfer nationwide</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">⚡</span>
+          <h4>RTGS</h4>
+          <p>High value transfer real-time</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">👤</span>
+          <h4>Own Account Transfer</h4>
+          <p>Transfer between your IndSMART accounts</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">👥</span>
+          <h4>Within Bank Transfer</h4>
+          <p>Transfer to accounts within the bank</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">📄</span>
+          <h4>Bill Payments</h4>
+          <p>Pay utility bills, credit cards, insurance &amp; more</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">▦</span>
+          <h4>Bharat QR</h4>
+          <p>Scan &amp; pay at merchants using Bharat QR</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">📱</span>
+          <h4>Pay to Contact</h4>
+          <p>Send money using mobile number</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">📅</span>
+          <h4>Scheduled Payments</h4>
+          <p>Schedule payments &amp; never miss a due date</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">🤝</span>
+          <h4>Beneficiary Management</h4>
+          <p>Add, manage &amp; verify beneficiaries easily</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">📋</span>
+          <h4>Transaction History</h4>
+          <p>View, download &amp; track all transactions</p>
+        </div>
+      </div>
+
+      <div class="gov-strip">
+        <div style="font-size:2.5rem;text-align:center;">🏛</div>
+        <div class="gov-strip-title">
+          <h4>GOVERNMENT &amp; TAX PAYMENTS</h4>
+          <p>Pay your taxes and government dues digitally in a few clicks.</p>
+        </div>
+        <div class="gov-icon-item"><span>🧾</span><small>Income Tax</small></div>
+        <div class="gov-icon-item"><span>📊</span><small>GST Payments</small></div>
+        <div class="gov-icon-item"><span>👤</span><small>Professional Tax</small></div>
+        <div class="gov-icon-item"><span>🏛</span><small>State Govt. Payments</small></div>
+        <div class="gov-icon-item"><span>📝</span><small>Challan Payments</small></div>
+      </div>
+  </section>
+  <div class="cta-bar" style="max-width:100%;">
+    <div class="cta-bar-text">
+      <span style="font-size:1.6rem;">🔒</span>
+      <div>
+        <p>Login to IndSMART to access all Payments &amp; Transfers services</p>
+        <h4></h4>
+      </div>
+    </div>
+    <div class="cta-badges">
+      <span class="cta-badge">🛡 Secure Transactions</span>
+      <span class="cta-badge">⚡ Instant &amp; Seamless</span>
+      <span class="cta-badge">₹ Always Available</span>
+    </div>
+    <button class="cta-btn"
+      onclick="window.open('https://online.indianbank.bank.in/RetailBanking/', '_blank', 'noopener,noreferrer')">
+      🔒 Login to IndSMART Internet Banking
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SLIDE 5 – DEPOSITS -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="deposits" class="deposits-bg">
+    <div class="section-inner">
+      <h2 class="section-title">Save Today. Secure Tomorrow. Grow Your Wealth.</h2>
+
+      <div class="payments-hero-card" style="margin-bottom:32px;">
+        <div class="payments-hero-text">
+          <h2>Deposits</h2>
+          <p>Smart saving solutions for every goal and every stage of life.</p>
+          <div class="mini-badges">
+            <span class="mini-badge">🛡 Secure — Bank-grade security</span>
+            <span class="mini-badge">% Better Returns — Competitive interest rates</span>
+            <span class="mini-badge">24 24×7 Access — Open, manage &amp; track anytime</span>
+          </div>
+        </div>
+        <div class="payments-hero-img">
+          <img src="images/image5.png" alt="Deposits" class="deposit-illustration">
+        </div>
+      </div>
+
+      <p class="services-section-title">MANAGE YOUR DEPOSITS DIGITALLY</p>
+
+      <div class="deposit-items-grid">
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">🔒</span>
+          <div class="deposit-item-text">
+            <h4>Open Fixed Deposit (FD)</h4>
+            <p>Open FD instantly and earn higher returns.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">📅</span>
+          <div class="deposit-item-text">
+            <h4>Open Recurring Deposit (RD)</h4>
+            <p>Build discipline savings for your future goals.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">🧮</span>
+          <div class="deposit-item-text">
+            <h4>Deposit Calculator</h4>
+            <p>Calculate maturity amount and interest earnings.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">🔓</span>
+          <div class="deposit-item-text">
+            <h4>FD Closure</h4>
+            <p>Close your fixed deposit anytime, hassle-free.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">🔁</span>
+          <div class="deposit-item-text">
+            <h4>RD Closure</h4>
+            <p>Close your recurring deposit before or after maturity.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">💰</span>
+          <div class="deposit-item-text">
+            <h4>Loan Against Deposit</h4>
+            <p>Avail loan against your FD instantly and securely.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">📄</span>
+          <div class="deposit-item-text">
+            <h4>Deposit Advice</h4>
+            <p>Download deposit advice and confirmation.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">📋</span>
+          <div class="deposit-item-text">
+            <h4>Interest Certificate</h4>
+            <p>Download interest earned certificate for your deposits.</p>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="why-strip">
+        <h4>WHY CHOOSE INDSMART DEPOSITS?</h4>
+        <div class="why-items">
+          <div class="why-item">📈 Attractive Interest Rates</div>
+          <div class="why-item">🔧 Flexible Tenure Options</div>
+          <div class="why-item">🛡 Safe &amp; Secure</div>
+          <div class="why-item">📱 Paperless Process</div>
+          <div class="why-item">⏰ 24×7 Account Access</div>
+          <div class="why-item">🔔 Instant Alerts &amp; Notifications</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-bar">
+    <div class="cta-bar-text">
+      <span style="font-size:1.6rem;">🔒</span>
+      <div>
+        <p>Login to IndSMART to access all Deposit Services</p>
+        <h4>Open, manage and track your deposits anytime, anywhere.</h4>
+      </div>
+    </div>
+    <div class="cta-badges">
+      <span class="cta-badge">🛡 100% Secure</span>
+      <span class="cta-badge">⭐ Trusted by Millions</span>
+      <span class="cta-badge">🎧 Dedicated Support</span>
+    </div>
+    <button class="cta-btn"
+      onclick="window.open('https://online.indianbank.bank.in/RetailBanking/', '_blank', 'noopener,noreferrer')">
+      🔒 Login to IndSMART Internet Banking
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SLIDE 6 – LOANS -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="loans" class="loans-bg">
+    <div class="section-inner">
+      <h2 class="section-title">Achieve Your Dreams with the Right Financial Support</h2>
+
+      <div class="payments-hero-card" style="margin-bottom:32px;">
+        <div class="payments-hero-text">
+          <h2>Loans</h2>
+          <p>Smart solutions for every need at every stage of life.</p>
+          <div class="mini-badges">
+            <span class="mini-badge">✅ Trusted — Secure &amp; transparent</span>
+            <span class="mini-badge">⚡ Quick — Fast approvals and disbursal</span>
+            <span class="mini-badge">🔧 Flexible — Customized tenures &amp; repayments</span>
+            <span class="mini-badge">🎧 Support — Dedicated loan assistance</span>
+          </div>
+        </div>
+        <div class="payments-hero-img">
+          <img src="images/image6.png" alt="Loans" class="deposit-illustration">
+        </div>
+      </div>
+
+      <p class="services-section-title">LOAN SOLUTIONS FOR YOU</p>
+
+      <div class="deposit-items-grid" style="margin-bottom:28px;">
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">🏠</span>
+          <div class="deposit-item-text">
+            <h4>Home Loan</h4>
+            <p>Buy your dream home with ease.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">🚗</span>
+          <div class="deposit-item-text">
+            <h4>Vehicle Loan</h4>
+            <p>Drive your dream vehicle with flexible options.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">👤</span>
+          <div class="deposit-item-text">
+            <h4>Personal Loan</h4>
+            <p>Fulfill your personal needs without any stress.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">🥇</span>
+          <div class="deposit-item-text">
+            <h4>Gold Loan</h4>
+            <p>Get instant funds against your gold.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">🎓</span>
+          <div class="deposit-item-text">
+            <h4>Education Loan</h4>
+            <p>Invest in knowledge, build a better future.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">💳</span>
+          <div class="deposit-item-text">
+            <h4>Loan Repayment</h4>
+            <p>Repay your loans easily through multiple options.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">📄</span>
+          <div class="deposit-item-text">
+            <h4>Loan Statement</h4>
+            <p>View and download your loan statements.</p>
+
+          </div>
+        </div>
+        <div class="deposit-item-card">
+          <span class="deposit-item-icon">📋</span>
+          <div class="deposit-item-text">
+            <h4>Interest Certificate</h4>
+            <p>Download interest certificate for your loan.</p>
+
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex-wrap:wrap;">
+        <div class="loan-journey">
+          <h4 style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:14px;letter-spacing:0.06em;">OUR
+            SIMPLE LOAN JOURNEY</h4>
+          <div class="journey-steps">
+            <div class="journey-step">
+              <div class="step-box"><strong>Apply</strong><span>Submit your loan application online</span></div>
+            </div>
+            <span class="step-arrow">→</span>
+            <div class="journey-step">
+              <div class="step-box"><strong>Track</strong><span>Track your application in real-time</span></div>
+            </div>
+            <span class="step-arrow">→</span>
+            <div class="journey-step">
+              <div class="step-box"><strong>Service</strong><span>Manage your loan conveniently</span></div>
+            </div>
+            <span class="step-arrow">→</span>
+            <div class="journey-step">
+              <div class="step-box"><strong>Repay</strong><span>Repay on your terms with ease</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="why-choose">
+          <h4>Why choose IndSMART Loans?</h4>
+          <div class="why-choose-items">
+            <div class="why-choose-item"><span>%</span>Competitive Interest Rates</div>
+            <div class="why-choose-item"><span>📄</span>Minimal Documentation</div>
+            <div class="why-choose-item"><span>⚡</span>Quick Approvals</div>
+            <div class="why-choose-item"><span>🔧</span>Flexible Repayment</div>
+            <div class="why-choose-item"><span>🛡</span>100% Secure &amp; Reliable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-bar">
+    <div class="cta-bar-text">
+      <span style="font-size:1.6rem;">🔒</span>
+      <div>
+        <p>Login to IndSMART to access all Loan Services</p>
+        <h4>Apply, track, manage and repay your loans — all in one place.</h4>
+      </div>
+    </div>
+    <div class="cta-badges">
+      <span class="cta-badge">🛡 100% Secure</span>
+      <span class="cta-badge">👥 Trusted by Millions</span>
+      <span class="cta-badge">🎧 Dedicated Support</span>
+    </div>
+    <button class="cta-btn"
+      onclick="window.open('https://online.indianbank.bank.in/RetailBanking/', '_blank', 'noopener,noreferrer')">
+      🔒 Login to IndSMART Internet Banking
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SLIDE 7 – CARDS & INVESTMENTS -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="cards" class="ci-bg">
+    <div class="section-inner">
+      <h2 class="section-title">Powerful Tools. Smarter Choices. Secure Future.</h2>
+
+      <!-- CARDS -->
+      <div class="ci-section">
+        <div class="ci-section-header">
+          <span class="ci-section-badge">CARDS</span>
+          <p style="font-size:0.85rem;color:var(--text-mid);">Complete control. Enhanced security. Total convenience.
+          </p>
+        </div>
+        <div class="ci-hero-card" style="margin-bottom:20px;">
+          <div>
+            <h2
+              style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.6rem;color:var(--navy);margin-bottom:10px;">
+              CARDS</h2>
+            <div class="mini-badges">
+              <span class="mini-badge">🛡 Secure</span>
+              <span class="mini-badge">🕹 Control</span>
+              <span class="mini-badge">⏰ 24×7</span>
+              <span class="mini-badge">🌍 Global</span>
+            </div>
+          </div>
+          <div class="payments-hero-img">
+            <img src="images/image7.png" alt="IndSMART Cards" class="deposit-illustration">
+          </div>
+        </div>
+        <div class="cards-grid-6">
+          <div class="small-service-card">
+            <span class="icon">🎛</span>
+            <h5>Debit Card Controls</h5>
+            <p>Manage usage, limits and preferences with ease</p>
+          </div>
+          <div class="small-service-card">
+            <span class="icon">💳</span>
+            <h5>Virtual Debit Card</h5>
+            <p>Instant virtual card for online, secure and contactless payments</p>
+          </div>
+          <div class="small-service-card">
+            <span class="icon">🚫</span>
+            <h5>Card Hotlisting</h5>
+            <p>Block your card instantly in case of loss or theft</p>
+          </div>
+          <div class="small-service-card">
+            <span class="icon">🔑</span>
+            <h5>Green PIN</h5>
+            <p>Set or reset your debit card PIN instantly</p>
+          </div>
+          <div class="small-service-card">
+            <span class="icon">🏧</span>
+            <h5>ATM Limit Management</h5>
+            <p>Set daily ATM limits as per your need</p>
+          </div>
+          <div class="small-service-card">
+            <span class="icon">🌐</span>
+            <h5>International Usage Control</h5>
+            <p>Enable or disable international transactions</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVESTMENTS -->
+      <div class="ci-section" id="investments-scroll">
+        <div class="ci-section-header">
+          <span class="ci-section-badge" style="background:var(--green);">INVESTMENTS</span>
+          <p style="font-size:0.85rem;color:var(--text-mid);">Invest today. Grow tomorrow.</p>
+        </div>
+        <div class="ci-hero-card"
+          style="background:linear-gradient(135deg,#e8f5e9,#f0fdf4);border-color:#b7dfc5;margin-bottom:20px;">
+          <div>
+            <h2
+              style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.6rem;color:var(--navy);margin-bottom:10px;">
+              INVESTMENTS</h2>
+            <div class="mini-badges">
+              <span class="mini-badge">📈 Grow — Build wealth smartly</span>
+              <span class="mini-badge">🌿 Diversify — Wide range of investment options</span>
+              <span class="mini-badge">🔍 Track — Monitor portfolio in real-time</span>
+              <span class="mini-badge">🛡 Secure — Safe, compliant &amp; regulated</span>
+            </div>
+          </div>
+          <div class="payments-hero-img">
+            <img src="images/image8.png" alt="IndSMART Investments" class="deposit-illustration">
+          </div>
+        </div>
+        <div class="invest-grid-6">
+          <div class="small-service-card">
+            <span class="icon">📊</span>
+            <h5>Mutual Funds</h5>
+            <p>Invest in top mutual funds and grow your wealth</p>
+          </div>
+          <div class="small-service-card">
+            <span class="icon">🏛</span>
+            <h5>NPS</h5>
+            <p>Plan your retirement with National Pension System</p>
+          </div>
+          <div class="small-service-card">
+            <span class="icon">📈</span>
+            <h5>Demat Account</h5>
+            <p>Invest in equity, ETFs and manage your securities online</p>
+          </div>
+          <div class="small-service-card">
+            <span class="icon">🚀</span>
+            <h5>IPO</h5>
+            <p>Apply for IPOs seamlessly within the app</p>
+          </div>
+          <div class="small-service-card">
+            <span class="icon">👁</span>
+            <h5>Portfolio View</h5>
+            <p>Track and analyze your investments in one place</p>
+          </div>
+          <div class="small-service-card">
+            <span class="icon">📑</span>
+            <h5>Investment Reports</h5>
+            <p>Download detailed reports for better insights</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-bar">
+    <div class="cta-bar-text">
+      <span style="font-size:1.6rem;">🔒</span>
+      <div>
+        <p>Login to IndSMART to access all Cards &amp; Investment Services</p>
+        <h4>Secure. Smart. Seamless.</h4>
+      </div>
+    </div>
+    <div class="cta-badges">
+      <span class="cta-badge">🏦 Bank-level Security</span>
+      <span class="cta-badge">⏰ 24×7 Access</span>
+      <span class="cta-badge">📱 Mobile &amp; Web Seamless Experience</span>
+    </div>
+    <button class="cta-btn"
+      onclick="window.open('https://online.indianbank.bank.in/RetailBanking/', '_blank', 'noopener,noreferrer')">
+      🔒 Login to IndSMART Internet Banking
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SLIDE 8 – SERVICE REQUESTS & LIFESTYLE -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="services" class="sr-bg">
+    <div class="section-inner">
+      <h2 class="section-title">Everything You Need. Right Where You Are.</h2>
+
+      <!-- SERVICE REQUESTS -->
+      <div class="sr-panel">
+        <div class="sr-panel-header">
+          <div class="sr-panel-icon">📋</div>
+          <div class="sr-panel-title">
+            <h3>SERVICE REQUESTS</h3>
+            <p>Simple requests. Quick resolution. Complete convenience.</p>
+          </div>
+        </div>
+        <div class="sr-mini-badges">
+          <span class="sr-mini-badge">🛡 Secure — 100% secure &amp; reliable</span>
+          <span class="sr-mini-badge">⚡ Quick — Faster turnaround</span>
+          <span class="sr-mini-badge">🔍 Track — Track status in real-time</span>
+          <span class="sr-mini-badge">⏰ 24×7 Access — Raise requests anytime</span>
+        </div>
+        <div class="sr-items-grid">
+          <div class="sr-item">
+            <span class="icon">📖</span>
+            <h5>Cheque Book Request</h5>
+            <p>Request new cheque book instantly</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">🚫</span>
+            <h5>Stop Cheque</h5>
+            <p>Stop cheque instantly in case of loss</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">👤</span>
+            <h5>Nomination</h5>
+            <p>Add or update nominee details</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">📝</span>
+            <h5>Profile Update</h5>
+            <p>Update personal details with ease</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">🏠</span>
+            <h5>Change Home Branch</h5>
+            <p>Change your Home Branch quickly and securely</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">📱</span>
+            <h5>Mobile Number Update</h5>
+            <p>Update your registered mobile number</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">✉</span>
+            <h5>Email ID Update</h5>
+            <p>Update your email ID in a few steps</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">📄</span>
+            <h5>Document Request</h5>
+            <p>Request account related documents</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">💬</span>
+            <h5>Complaint Tracking</h5>
+            <p>Track and resolve your complaints easily</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">📜</span>
+            <h5>Service Request History</h5>
+            <p>View history of all your service requests</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIFESTYLE SERVICES -->
+      <div class="sr-panel">
+        <div class="sr-panel-header">
+          <div class="sr-panel-icon" style="background:#f0fdf4;">🛍</div>
+          <div class="sr-panel-title">
+            <h3>LIFESTYLE SERVICES</h3>
+            <p>Banking that fits your life. Services that go beyond banking.</p>
+          </div>
+        </div>
+        <div class="sr-mini-badges">
+          <span class="sr-mini-badge">🎁 Best Offers — Exclusive deals &amp; discounts</span>
+          <span class="sr-mini-badge">🛡 Safe &amp; Secure — Secure payments always</span>
+          <span class="sr-mini-badge">⚡ Instant — Quick, easy &amp; seamless</span>
+          <span class="sr-mini-badge">🌐 All in One — Many services in one platform</span>
+        </div>
+        <div class="sr-items-grid">
+          <div class="sr-item">
+            <span class="icon">🏎</span>
+            <h5>FASTag Recharge</h5>
+            <p>Recharge FASTag instantly</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">✈</span>
+            <h5>Travel Booking</h5>
+            <p>Book flights, buses, hotels &amp; more</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">📱</span>
+            <h5>Mobile Recharge</h5>
+            <p>Recharge prepaid mobile instantly</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">📡</span>
+            <h5>DTH Recharge</h5>
+            <p>Recharge DTH connections</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">📊</span>
+            <h5>Credit Score</h5>
+            <p>Check &amp; monitor your credit score</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">🎁</span>
+            <h5>Gift Cards</h5>
+            <p>Buy gift cards for all leading brands</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">🏷</span>
+            <h5>Merchant Offers</h5>
+            <p>Unlock exclusive offers &amp; cashback</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">🛡</span>
+            <h5>Insurance</h5>
+            <p>Buy insurance plans effortlessly</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">❤</span>
+            <h5>Donations</h5>
+            <p>Contribute to your favourite causes</p>
+          </div>
+          <div class="sr-item">
+            <span class="icon">🏦</span>
+            <h5>Utility Payments</h5>
+            <p>Pay electricity, gas, water &amp; more</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-bar">
+    <div class="cta-bar-text">
+      <span style="font-size:1.6rem;">🔒</span>
+      <div>
+        <p>Login to IndSMART to access all Service Requests &amp; Lifestyle Services</p>
+        <h4>Simple. Secure. Seamless.</h4>
+      </div>
+    </div>
+    <div class="cta-badges">
+      <span class="cta-badge">🛡 Safe &amp; Secure Banking</span>
+      <span class="cta-badge">⏰ 24×7 Availability</span>
+      <span class="cta-badge">📱 Mobile &amp; Web Seamless Experience</span>
+    </div>
+    <button class="cta-btn"
+      onclick="window.open('https://online.indianbank.bank.in/RetailBanking/', '_blank', 'noopener,noreferrer')">
+      🔒 Login to IndSMART Internet Banking
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SLIDE 9 – ACCOUNTS -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="accounts" class="accounts-bg">
+    <div class="section-inner">
+      <h2 class="section-title">Manage All Your Accounts with Complete Clarity and Control</h2>
+
+      <div class="payments-hero-card" style="margin-bottom:32px;">
+        <div class="payments-hero-text">
+          <h2>All Your Accounts.<br>One Secure Place.</h2>
+          <p>View, manage and transact across all your accounts anytime, anywhere.</p>
+          <div class="mini-badges">
+            <span class="mini-badge">🛡 Secure — Bank-grade security</span>
+            <span class="mini-badge">⏱ Real-time — Live balance &amp; transactions</span>
+            <span class="mini-badge">📊 Insightful — Smart analysis &amp; insights</span>
+            <span class="mini-badge">🕹 Convenient — Complete control in your hands</span>
+          </div>
+        </div>
+        <div class="payments-hero-img">
+          <img src="images/image9.png" alt="Accounts" class="deposit-illustration">
+        </div>
+      </div>
+
+      <p class="services-section-title">ACCOUNT SERVICES AT YOUR FINGERTIPS</p>
+
+      <div class="service-items-grid" style="margin-bottom:24px;">
+        <div class="service-item-card">
+          <span class="service-item-icon">📋</span>
+          <h4>Account Summary</h4>
+          <p>View all your accounts in one place</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">🔍</span>
+          <h4>Account Details</h4>
+          <p>Check account details, IFSC, branch &amp; more</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">📄</span>
+          <h4>Mini Statement</h4>
+          <p>View last 10 transactions instantly</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">⬇</span>
+          <h4>Account Statement</h4>
+          <p>Download account statements in PDF</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">📊</span>
+          <h4>Account Analytics</h4>
+          <p>Understand your spend with smart insights</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">➕</span>
+          <h4>Open New Account</h4>
+          <p>Open Savings, Current or NRE/NRO accounts digitally</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">🔗</span>
+          <h4>Link / De-link Account</h4>
+          <p>Link or de-link your accounts easily</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">✅</span>
+          <h4>Cheque Status</h4>
+          <p>Check status of issued cheques</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">✏</span>
+          <h4>Account Nickname</h4>
+          <p>Set nickname for your accounts for easy ID</p>
+        </div>
+        <div class="service-item-card">
+          <span class="service-item-icon">🔔</span>
+          <h4>Account Alerts</h4>
+          <p>Manage alerts for balance, transactions &amp; more</p>
+        </div>
+      </div>
+
+      <div class="account-types-strip">
+        <h4>MULTIPLE ACCOUNT TYPES SUPPORTED</h4>
+        <div class="account-types-list">
+          <span class="account-type-chip">💰 Savings Accounts</span>
+          <span class="account-type-chip">💼 Current Accounts</span>
+          <span class="account-type-chip">🌍 NRE / NRO Accounts</span>
+          <span class="account-type-chip">💵 Salary Accounts</span>
+          <span class="account-type-chip">🔒 Fixed Deposits</span>
+          <span class="account-type-chip">🔁 Recurring Deposits</span>
+          <span class="account-type-chip">💳 OD / CC Accounts</span>
+          <span class="account-type-chip">📊 Loan Accounts</span>
+        </div>
+      </div>
+
+      <div class="did-you-know">
+        <span class="bulb">💡</span>
+        <div>
+          <h5>DID YOU KNOW?</h5>
+          <p>You can open a new account in just a few minutes with paperless onboarding.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-bar">
+    <div class="cta-bar-text">
+      <span style="font-size:1.6rem;">🔒</span>
+      <div>
+        <p>Your Accounts. Always Secure.</p>
+        <h4>We use advanced encryption to keep your data and transactions safe.</h4>
+      </div>
+    </div>
+    <div class="cta-badges">
+      <span class="cta-badge">🏦 Bank-level Security</span>
+      <span class="cta-badge">🔄 Real-time Updates</span>
+      <span class="cta-badge">⏰ 24×7 Availability</span>
+      <span class="cta-badge">📱 Access on Mobile &amp; Web</span>
+    </div>
+    <button class="cta-btn"
+      onclick="window.open('https://online.indianbank.bank.in/RetailBanking/', '_blank', 'noopener,noreferrer')">
+      🔒 Login to IndSMART Internet Banking
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SLIDE 10 – GOVERNMENT & TAX PAYMENTS -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="govt" class="govt-bg">
+    <div class="section-inner">
+      <h2 class="section-title">Pay Your Taxes and Government Dues. Fast, Secure and Hassle-Free.</h2>
+
+      <div class="payments-hero-card" style="margin-bottom:32px;">
+        <div class="payments-hero-text">
+          <h2>One App. All Government Payments.</h2>
+          <p>Make quick and secure payments to Central and State Governments anytime, anywhere.</p>
+          <div class="mini-badges">
+            <span class="mini-badge">🛡 Secure — 100% secure and reliable</span>
+            <span class="mini-badge">⚡ Instant — Real-time confirmation</span>
+            <span class="mini-badge">⏰ 24×7 Access — Pay anytime, anywhere</span>
+            <span class="mini-badge">📄 Paperless — Digital receipts for every payment</span>
+          </div>
+        </div>
+        <div class="payments-hero-img">
+          <img src="images/image10.png" alt="Government and Tax Payments" class="deposit-illustration">
+        </div>
+      </div>
+
+      <p class="services-section-title">PAY A WIDE RANGE OF GOVERNMENT DUES</p>
+
+      <div class="govt-categories">
+        <div class="govt-cat">
+          <div class="govt-cat-header">
+            <span class="govt-cat-icon">🧾</span>
+            <h4>INCOME TAX</h4>
+          </div>
+          <ul>
+            <li>Pay Self Assessment Tax</li>
+            <li>TDS / TCS Payments</li>
+            <li>Advance Tax</li>
+            <li>Tax on Regular Assessment</li>
+            <li>View Payment History</li>
+          </ul>
+        </div>
+        <div class="govt-cat">
+          <div class="govt-cat-header">
+            <span class="govt-cat-icon">📊</span>
+            <h4>GST PAYMENTS</h4>
+          </div>
+          <ul>
+            <li>GST Registration Payment</li>
+            <li>GST Return Payment</li>
+            <li>Demand Payment</li>
+            <li>Late Fee Payment</li>
+            <li>View Payment History</li>
+          </ul>
+        </div>
+        <div class="govt-cat">
+          <div class="govt-cat-header">
+            <span class="govt-cat-icon">📝</span>
+            <h4>CHALLAN PAYMENTS</h4>
+          </div>
+          <ul>
+            <li>Traffic Challan</li>
+            <li>Court Fees</li>
+            <li>Property Tax</li>
+            <li>Municipal Challan</li>
+            <li>Water / Electricity Challan</li>
+            <li>View &amp; Pay Challan</li>
+          </ul>
+        </div>
+        <div class="govt-cat">
+          <div class="govt-cat-header">
+            <span class="govt-cat-icon">👤</span>
+            <h4>PROFESSIONAL TAX</h4>
+          </div>
+          <ul>
+            <li>Professional Tax Payment</li>
+            <li>Enrolment Payment</li>
+            <li>Return Filing Payment</li>
+            <li>Registration Fee</li>
+            <li>View Payment History</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;flex-wrap:wrap;">
+        <div style="background:#fff;border-radius:var(--radius);padding:20px 24px;border:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:1.8rem;">🏛</span>
+            <h4 style="font-size:0.88rem;font-weight:800;color:var(--navy);">STATE GOVERNMENT PAYMENTS</h4>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="font-size:0.75rem;color:var(--text-mid);">• Property Tax</div>
+            <div style="font-size:0.75rem;color:var(--text-mid);">• Water Tax</div>
+            <div style="font-size:0.75rem;color:var(--text-mid);">• Land Revenue</div>
+            <div style="font-size:0.75rem;color:var(--text-mid);">• Stamp Duty</div>
+            <div style="font-size:0.75rem;color:var(--text-mid);">• Water Tax</div>
+            <div style="font-size:0.75rem;color:var(--text-mid);">• Motor Vehicle Tax</div>
+            <div style="font-size:0.75rem;color:var(--text-mid);">• Others</div>
+          </div>
+        </div>
+        <div class="govt-why">
+          <h4>WHY USE INDSMART FOR GOVERNMENT PAYMENTS?</h4>
+          <div class="govt-why-items">
+            <div class="why-item">₹ Trusted &amp; Secure</div>
+            <div class="why-item">⚡ Instant Confirmation</div>
+            <div class="why-item">📄 Digital Receipts for All Payments</div>
+            <div class="why-item">🏛 All Major Government Payments in One Place</div>
+            <div class="why-item">🔔 Reminders for Due Payments</div>
+            <div class="why-item">📱 Available on Mobile &amp; Web</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border-radius:var(--radius);padding:20px 24px;border:1px solid var(--border);">
+        <h4 style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:14px;">PAY GOVERNMENT DUES IN A FEW
+          SIMPLE STEPS</h4>
+        <div class="step-flow">
+          <div class="step-flow-item">
+            <span>📋</span>
+            <div><strong>1. Select Service</strong><small>Choose the payment type</small></div>
+          </div>
+          <span class="step-flow-arrow">→</span>
+          <div class="step-flow-item">
+            <span>✏</span>
+            <div><strong>2. Enter Details</strong><small>Fill in required info</small></div>
+          </div>
+          <span class="step-flow-arrow">→</span>
+          <div class="step-flow-item">
+            <span>₹</span>
+            <div><strong>3. Review &amp; Pay</strong><small>Confirm the payment</small></div>
+          </div>
+          <span class="step-flow-arrow">→</span>
+          <div class="step-flow-item">
+            <span>✅</span>
+            <div><strong>4. Get Instant Confirmation</strong><small>Digital receipt generated</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-bar">
+    <div class="cta-bar-text">
+      <span style="font-size:1.6rem;">🏛</span>
+      <div>
+        <p>Pay Government Dues in a Few Simple Steps</p>
+        <h4>Choose. Pay. Confirm. All in One App.</h4>
+      </div>
+    </div>
+    <div class="cta-badges">
+      <span class="cta-badge">🛡 Trusted &amp; Secure</span>
+      <span class="cta-badge">⚡ Instant Confirmation</span>
+      <span class="cta-badge">📄 Digital Receipts</span>
+    </div>
+    <button class="cta-btn"
+      onclick="window.open('https://online.indianbank.bank.in/RetailBanking/', '_blank', 'noopener,noreferrer')">
+      🔒 Login to IndSMART Internet Banking
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SITE FOOTER -->
+  <!-- ═══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div><span class="logo-ind"
+              style="font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:900;color:var(--orange);">Ind</span><span
+              class="logo-smart">SMART</span></div>
+          <p>Your Bank. Your Way.<br>Bank, pay, invest and do much more with IndSMART. Secure. Simple. Always with you.
+          </p>
+          <div class="app-badges">
+            <div class="app-badge"
+              onclick="window.open('https://play.google.com/store/apps/details?id=com.iexceed.ib.digitalbankingprod&pcampaignid=web_share', '_blank')">
+              ▶ Google Play
+            </div>
+
+            <div class="app-badge"
+              onclick="window.open('https://apps.apple.com/in/app/indsmart-indianbank-mobile-app/id6479515872', '_blank')">
+              🍎 App Store
+            </div>
+          </div>
+          <div class="footer-rating" style="margin-top:12px;">
+            <span class="stars">★★★★★</span>
+            <span style="font-size:0.82rem;color:rgba(255,255,255,0.7);">4.4/5 Customer Rating</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>PERSONAL</h5>
+          <ul>
+            <li><a href="#accounts">Accounts</a></li>
+            <li><a href="#payments">Payments &amp; Transfers</a></li>
+            <li><a href="#deposits">Deposits</a></li>
+            <li><a href="#loans">Loans</a></li>
+            <li><a href="#cards">Cards</a></li>
+            <li><a href="#investments-scroll">Investments</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>SERVICES</h5>
+          <ul>
+            <li><a href="#services">Service Requests</a></li>
+            <li><a href="#lifestyle-services">Lifestyle Services</a></li>
+            <li><a href="#government-payments">Government Payments</a></li>
+            <li><a href="#nri-banking">NRI Banking</a></li>
+            <li><a href="#business-banking">Business Banking</a></li>
+            <li><a href="#">Bharat Banking</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>SUPPORT</h5>
+          <ul>
+            <li><a href="#">Help &amp; Support</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Security Centre</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 IndSMART Bank. All rights reserved. | IFSC: INDS0001234 | Regulated by RBI</p>
+        <div style="display:flex;gap:16px;">
+          <a href="#" style="color:rgba(255,255,255,0.45);font-size:0.75rem;">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.45);font-size:0.75rem;">Terms</a>
+          <a href="#" style="color:rgba(255,255,255,0.45);font-size:0.75rem;">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tab highlighting on scroll
+    const sections = ['home', 'nav-journey', 'whats-new', 'payments', 'deposits', 'loans', 'cards', 'services', 'accounts', 'govt'];
+    const tabs = document.querySelectorAll('.tab-btn');
+
+    function updateTabs() {
+      let current = '';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 120) current = id;
+      });
+      tabs.forEach((tab, i) => {
+        tab.classList.toggle('active', sections[i] === current);
+      });
+    }
+    const reveals = document.querySelectorAll(`
+  .section-inner,
+  .payments-hero-card,
+  .trust-strip,
+  .service-grid,
+  .deposit-items-grid
+`);
+    const header = document.querySelector('header');
+    const heroImage = document.querySelector('.hero-image');
+    updateTabs();
+    window.addEventListener('scroll', () => {
+
+      updateTabs();
+      if (
+        heroImage &&
+        window.innerWidth > 768
+      ) {
+        heroImage.style.transform =
+          `translate3d(0, ${window.scrollY * 0.05}px, 0)`;
+      }
+
+      header.classList.toggle(
+        'scrolled',
+        window.scrollY > 50
+      );
+
+    }, { passive: true });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    reveals.forEach((item, index) => {
+      item.classList.add('reveal');
+      item.style.transitionDelay = `${index * 80}ms`;
+      observer.observe(item);
+    });
+
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document
+          .getElementById('page-skeleton')
+          .style.display = 'none';
+      }, 500);
+    });
+
+  </script>
+</body>
+
+</html>
