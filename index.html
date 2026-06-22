@@ -361,13 +361,19 @@
       height: auto;
       position: relative;
       top: -30px;
-      animation: float 6s ease-in-out infinite;
+      animation: float 3s ease-in-out infinite;
       filter: drop-shadow(0 25px 60px rgba(0, 0, 0, .15));
     }
 
     @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
       50% {
-        transform: translateY(-15px)
+        transform: translateY(-4px);
       }
     }
 
@@ -2110,7 +2116,9 @@
       text-align: center;
       font-weight: 700;
       box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
-      transition: all .3s ease;
+      transition:
+        transform .15s ease,
+        box-shadow .15s ease;
     }
 
     /* Tablet */
@@ -2331,10 +2339,9 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(40px);
-      transition:
-        opacity .8s ease,
-        transform .8s ease;
+      transform: translateY(12px);
+      transition: opacity .25s ease,
+        transform .25s ease;
     }
 
     .reveal.active {
@@ -2343,7 +2350,9 @@
     }
 
     header {
-      transition: all .3s ease;
+      transition:
+        transform .15s ease,
+        box-shadow .15s ease;
     }
 
     header.scrolled {
@@ -2450,6 +2459,30 @@
     .section-inner {
       max-width: 100%;
     }
+
+    @media (max-width:768px) {
+
+      .hero-image,
+      .trust-strip div {
+        animation-duration: 1.5s !important;
+      }
+
+      .reveal {
+        transition-duration: .15s !important;
+      }
+    }
+
+    .scroll-shimmer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .15s;
+    }
+
+    .show-shimmer .scroll-shimmer {
+      opacity: 1;
+    }
   </style>
 </head>
 
@@ -2517,7 +2550,7 @@
         <p class="hero-sub">Bank, pay, invest and do much more<br>with <span class="logo-ind"
             style="font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:900;color:var(--orange);">Ind</span><span
             class="logo-smart">SMART</span>
-        <p class="hero-tagline">Secure. Simple. Always with you.</p>
+        <p class="hero-tagline">Secure. Simple. Your own Digital Bank.</p>
         <div class="hero-highlights">
           <span>✓ 10M+ Customers</span>
           <span>✓ 300+ Features</span>
@@ -2535,14 +2568,6 @@
       </div>
     </div>
   </section>
-
-  <div class="trust-strip">
-    <div>🏦 Trusted by Millions</div>
-    <div>🛡 RBI Compliant</div>
-    <div>⚡ 24×7 Availability</div>
-    <div>🔒 Bank Grade Security</div>
-  </div>
-  <!-- FEATURE STRIP -->
   <div style="padding: 0 20px; position: relative; z-index:2; margin-top: -1px;">
     <div class="feature-strip">
       <div class="feature-item">
@@ -2737,7 +2762,7 @@
         <div class="stats-shield">
           <span style="font-size:2.4rem;">🛡</span>
           <div>
-            <strong style="display:block;font-size:0.9rem;color:var(--navy);">Always Secure. Always With You.</strong>
+            <strong style="display:block;font-size:0.9rem;color:var(--navy);">Always Secure. Your own Digital Bank.</strong>
             <span style="font-size:0.75rem;color:var(--text-mid);">Bank with confidence using industry-leading security
               and privacy standards.</span>
           </div>
@@ -2813,8 +2838,8 @@
         </div>
         <div class="service-item-card">
           <span class="service-item-icon">▦</span>
-          <h4>Bharat QR</h4>
-          <p>Scan &amp; pay at merchants using Bharat QR</p>
+          <h4>UPI Payments</h4>
+          <p>Scan &amp; pay at merchants using INDUPI</p>
         </div>
         <div class="service-item-card">
           <span class="service-item-icon">📱</span>
@@ -3513,8 +3538,8 @@
         </div>
         <div class="service-item-card">
           <span class="service-item-icon">✏</span>
-          <h4>Account Nickname</h4>
-          <p>Set nickname for your accounts for easy ID</p>
+          <h4>Preferred User Id</h4>
+          <p>Set your own Preferred User Id</p>
         </div>
         <div class="service-item-card">
           <span class="service-item-icon">🔔</span>
@@ -3618,33 +3643,6 @@
             <li>View Payment History</li>
           </ul>
         </div>
-        <div class="govt-cat">
-          <div class="govt-cat-header">
-            <span class="govt-cat-icon">📝</span>
-            <h4>CHALLAN PAYMENTS</h4>
-          </div>
-          <ul>
-            <li>Traffic Challan</li>
-            <li>Court Fees</li>
-            <li>Property Tax</li>
-            <li>Municipal Challan</li>
-            <li>Water / Electricity Challan</li>
-            <li>View &amp; Pay Challan</li>
-          </ul>
-        </div>
-        <div class="govt-cat">
-          <div class="govt-cat-header">
-            <span class="govt-cat-icon">👤</span>
-            <h4>PROFESSIONAL TAX</h4>
-          </div>
-          <ul>
-            <li>Professional Tax Payment</li>
-            <li>Enrolment Payment</li>
-            <li>Return Filing Payment</li>
-            <li>Registration Fee</li>
-            <li>View Payment History</li>
-          </ul>
-        </div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;flex-wrap:wrap;">
@@ -3670,8 +3668,6 @@
             <div class="why-item">⚡ Instant Confirmation</div>
             <div class="why-item">📄 Digital Receipts for All Payments</div>
             <div class="why-item">🏛 All Major Government Payments in One Place</div>
-            <div class="why-item">🔔 Reminders for Due Payments</div>
-            <div class="why-item">📱 Available on Mobile &amp; Web</div>
           </div>
         </div>
       </div>
@@ -3732,7 +3728,7 @@
           <div><span class="logo-ind"
               style="font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:900;color:var(--orange);">Ind</span><span
               class="logo-smart">SMART</span></div>
-          <p>Your Bank. Your Way.<br>Bank, pay, invest and do much more with IndSMART. Secure. Simple. Always with you.
+          <p>Your Bank. Your Way.<br>Bank, pay, invest and do much more with IndSMART. Secure. Simple. Your own Digital Bank.
           </p>
           <div class="app-badges">
             <div class="app-badge"
@@ -3784,14 +3780,6 @@
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2024 IndSMART Bank. All rights reserved. | IFSC: INDS0001234 | Regulated by RBI</p>
-        <div style="display:flex;gap:16px;">
-          <a href="#" style="color:rgba(255,255,255,0.45);font-size:0.75rem;">Privacy Policy</a>
-          <a href="#" style="color:rgba(255,255,255,0.45);font-size:0.75rem;">Terms</a>
-          <a href="#" style="color:rgba(255,255,255,0.45);font-size:0.75rem;">Sitemap</a>
-        </div>
-      </div>
     </div>
   </footer>
 
@@ -3828,7 +3816,7 @@
         window.innerWidth > 768
       ) {
         heroImage.style.transform =
-          `translate3d(0, ${window.scrollY * 0.05}px, 0)`;
+          `translate3d(0, ${window.scrollY * 0.015}px, 0)`;
       }
 
       header.classList.toggle(
@@ -3850,7 +3838,7 @@
 
     reveals.forEach((item, index) => {
       item.classList.add('reveal');
-      item.style.transitionDelay = `${index * 80}ms`;
+      item.style.transitionDelay = '0ms';
       observer.observe(item);
     });
 
@@ -3868,6 +3856,18 @@
       if (el.scrollWidth > w) {
         console.log(el);
       }
+    });
+
+    let scrollTimer;
+
+    window.addEventListener("scroll", () => {
+      document.body.classList.add("show-shimmer");
+
+      clearTimeout(scrollTimer);
+
+      scrollTimer = setTimeout(() => {
+        document.body.classList.remove("show-shimmer");
+      }, 150);
     });
   </script>
 </body>
